@@ -1,10 +1,18 @@
 package models
 
+import "time"
+
+// Url menyimpan pasangan URL asli dan kode pendek.
 type Url struct {
-	Id          int64  `gorm:"primaryKey" json:"id"`
-	OriginalUrl string `gorm:"type:varchar(300)" json:"original_url"`
-	CustomUrl   string `gorm:"type:varchar(300)" json:"custom_url"`
-	ShortenUrl  string `gorm:"type:varchar(300)" json:"shorten_url"`
-	Description string `gorm:"type:text" json:"description"`
-	PublishDate string `gorm:"type:date" json:"publish_date"`
+	ID          uint      `gorm:"primaryKey;autoIncrement" json:"id"`
+	OriginalURL string    `gorm:"type:text;not null" json:"original_url"`
+	ShortCode   string    `gorm:"type:varchar(64);not null;uniqueIndex" json:"short_code"`
+	Description string    `gorm:"type:text" json:"description"`
+	Clicks      uint64    `gorm:"not null;default:0" json:"clicks"`
+	CreatedAt   time.Time `json:"created_at"`
+	UpdatedAt   time.Time `json:"updated_at"`
+}
+
+func (Url) TableName() string {
+	return "urls"
 }

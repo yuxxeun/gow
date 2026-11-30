@@ -1,11 +1,30 @@
-build: build-server install-web build-web
+.PHONY: install build build-api build-web dev-api dev-web run test clean
 
-build-api:
-	go build -ldflags "-s"
-
-install-web:
-	# cd web && npm install
+install:
+	cd api && go mod tidy
+	cd web && pnpm install
 
 build-web:
-	# cd web && npm run build
+	cd web && pnpm build
 
+build-api:
+	cd api && go build -o bin/api
+
+build: build-web build-api
+
+dev-api:
+	cd api && go run .
+
+dev-web:
+	cd web && pnpm dev
+
+run:
+	cd api && go run .
+
+test:
+	cd api && go test ./...
+	cd web && pnpm exec vitest run
+
+clean:
+	cd web && pnpm clean
+	cd api && go clean

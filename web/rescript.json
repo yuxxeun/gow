@@ -13,7 +13,7 @@
   ],
   "package-specs": [
     {
-      "module": "es6",
+      "module": "esmodule",
       "in-source": true
     }
   ],
@@ -23,7 +23,7 @@
     "mode": "automatic"
   },
   "uncurried": false,
-  "bs-dependencies": ["@rescript/react", "@rescript/core", "rescript-webapi", "rescript-struct"],
+  "bs-dependencies": ["@rescript/react", "@rescript/core", "rescript-webapi"],
   "bs-dev-dependencies": ["rescript-vitest"],
   "bsc-flags": ["-open RescriptCore"]
 }

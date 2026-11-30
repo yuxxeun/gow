@@ -1,18 +1,26 @@
 install:
     cd api && go mod tidy
-    cp .env.example .env
     cd ../web && pnpm install
-    cp .env.example .env
+
+build-web:
+    cd web && pnpm build
+
+build-api:
+    cd api && go build -o bin/api
+
+build:
+    just build-web
+    just build-api
+
+dev-api:
+    cd api && go run .
 
 dev:
     cd web && pnpm dev
 
-build:
-    cd api && go build -o bin/api
-    cd ../web && pnpm build
+run:
+    cd api && go run .
 
-run-install:
-    just install
-
-run-build:
-    just build
+test:
+    cd api && go test ./...
+    cd ../web && pnpm exec vitest run

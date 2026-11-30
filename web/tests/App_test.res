@@ -3,9 +3,14 @@ open Bindings
 open ReactTestingLibrary
 open JsDom
 
-testAsync("renders component without crashing", async t => {
-  t->assertions(1)
+testAsync("renders URL shortener", async t => {
+  t->assertions(3)
   render(<App />)
-  let _ = await screen->findByText("Hello Vite + React + ReScript!");
-  screen->getByText("count is: 0")->expect->toBeInTheDocument
+  screen
+  ->getByText("Ubah URL panjang menjadi tautan yang mudah dikelola.")
+  ->expect
+  ->toBeInTheDocument
+  screen->getByText("Teks kustom tautan")->expect->toBeInTheDocument
+  let button = await screen->findByText("Buat tautan")
+  button->expect->toBeInTheDocument
 })
